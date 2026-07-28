@@ -7,7 +7,7 @@ import { AboutSection } from '@/components/about-section'
 import { HoursSection } from '@/components/hours-section'
 import { LocationSection } from '@/components/location-section'
 import { Footer } from '@/components/footer'
-import { BookingWidget } from '@/components/booking-widget'
+import { KlarEmbed } from '@/components/klar-embed'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -23,12 +23,12 @@ export default function Home() {
       <HoursSection />
       <LocationSection />
 
-      {/* Booking — sakura image LEFT, widget RIGHT */}
+      {/* Order & book — sakura image LEFT, Klar drop-in RIGHT */}
       <section id="contact" className="py-20 px-6 bg-muted">
         <div className="max-w-5xl mx-auto">
           <div className="mb-10">
             <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2">Get in Touch</p>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground">Book a Table</h2>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground">Order &amp; Book</h2>
           </div>
           <div className="flex flex-col md:flex-row gap-10 items-start">
             {/* LEFT — Sakura image */}
@@ -42,9 +42,10 @@ export default function Home() {
                 />
               </div>
             </div>
-            {/* RIGHT — Booking widget (UNCHANGED COMPONENT) */}
+            {/* RIGHT — Klar drop-in. Booking is restaurants.slug "kiku";
+                ordering is clients.slug "kiku86" and is not provisioned yet. */}
             <div className="flex-1 w-full">
-              <BookingWidget restaurant="kiku" />
+              <KlarEmbed orderSlug="kiku86" bookSlug="kiku" surfaces="order book" />
             </div>
           </div>
         </div>
